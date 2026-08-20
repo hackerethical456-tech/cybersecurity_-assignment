@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulnerability Demonstration & Documentation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Vulnerability Documentation (OWASP Top 10 + 10 Extra)</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="vulnerabilities.html">Vulnerabilities</a>
+        </nav>
+    </header>
+
+    <main style="max-width: 1000px;">
+        <h2>Vulnerability Assessment Report</h2>
+        <p>This page documents and demonstrates 20 vulnerabilities integrated into this website for demonstration purposes.</p>
+
+        <h3>PART 1: OWASP Top 10 (2025) Vulnerabilities</h3>
+        <ol>
+            <li><strong>Broken Access Control:</strong> Unrestricted access to <code>admin.html</code> without login validation.</li>
+            <li><strong>Cryptographic Failures:</strong> Storing passwords/tokens in plaintext in code comments without hashing.</li>
+            <li><strong>Injection:</strong> Contact form inputs are processed directly without input sanitization or parameterized queries.</li>
+            <li><strong>Insecure Design:</strong> Lack of rate limiting or password reset verification flows.</li>
+            <li><strong>Security Misconfiguration:</strong> Directory listing enabled and default error messages revealing server stack details.</li>
+            <li><strong>Vulnerable and Outdated Components:</strong> Simulated inclusion of outdated vulnerable JavaScript libraries (e.g., jQuery v1.12.4).</li>
+            <li><strong>Identification and Authentication Failures:</strong> Weak session control, no MFA, and hardcoded credential fallback.</li>
+            <li><strong>Software and Data Integrity Failures:</strong> External scripts loaded via CDN without Subresource Integrity (SRI) hashes.</li>
+            <li><strong>Security Logging and Monitoring Failures:</strong> Form submissions and admin access attempts fail to record server-side logs.</li>
+            <li><strong>Server-Side Request Forgery (SSRF):</strong> URL parameter fields accepting internal loopback IP addresses (e.g., <code>http://localhost/admin</code>).</li>
+        </ol>
+
+        <h3>PART 2: 10 Additional Vulnerabilities</h3>
+        <ol start="11">
+            <li><strong>Cross-Origin Resource Sharing (CORS) Misconfiguration:</strong> Headers set to <code>Access-Control-Allow-Origin: *</code> with credentials allowed.</li>
+            <li><strong>Open Redirect:</strong> Link parameters allowing arbitrary external redirects (e.g., <code>?redirect=http://evil.com</code>).</li>
+            <li><strong>Clickjacking:</strong> Absence of <code>X-Frame-Options</code> or <code>Content-Security-Policy</code> framing protection.</li>
+            <li><strong>Directory Traversal:</strong> Parameters accepting file paths like <code>../../../../etc/passwd</code>.</li>
+            <li><strong>Local File Inclusion (LFI):</strong> Page inclusion logic executing local system files without filtering.</li>
+            <li><strong>Remote File Inclusion (RFI):</strong> Including remote external scripts via dynamic file load parameters.</li>
+            <li><strong>XML External Entity (XXE):</strong> XML parsers configured to resolve external entities.</li>
+            <li><strong>File Upload Vulnerability:</strong> Unrestricted file upload form allowing <code>.php</code> or <code>.html</code> execution.</li>
+            <li><strong>HTTP Parameter Pollution:</strong> duplicate parameters causing unexpected logic bypasses.</li>
+            <li><strong>Information Disclosure:</strong> HTML source comments exposing API keys, database credentials, and internal pathways.</li>
+        </ol>
+    </main>
+
+    <footer style="position: static; margin-top: 50px;">
+        <p>&copy; 2026 Cybersecurity Lab Project</p>
+    </footer>
+
+    <!-- VULNERABILITY 2: Cryptographic Failure / Info Disclosure -->
+    <!-- API_SECRET_KEY = "sk_live_998877665544332211" -->
+    <!-- VULNERABILITY 6: Outdated Component Inclusion -->
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <!-- VULNERABILITY 8: No SRI Integrity Hash -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+</body>
+</html>

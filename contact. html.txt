@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Cyber Security Web App</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Contact & Feedback</h2>
+        <!-- VULNERABILITY: Unsanitized Input / Injection Demo -->
+        <form action="#" method="GET">
+            <label>Name:</label><br>
+            <input type="text" name="username" placeholder="Enter name"><br><br>
+            
+            <label>Message:</label><br>
+            <textarea name="message" placeholder="Enter message"></textarea><br><br>
+            
+            <button type="submit">Submit</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Cybersecurity Lab Project</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+CYBERSECURITY ASSIGNMENT #07: VULNERABILITY REPORT
+==================================================
+
+PART 1: OWASP TOP 10 (2025) IMPLEMENTATION
+1. Broken Access Control: Page 'admin.html' is accessible without session/cookie validation.
+2. Cryptographic Failures: Hardcoded plaintext secrets present in HTML comments across source files.
+3. Injection: Form fields in 'contact.html' lack input sanitization logic.
+4. Insecure Design: Lack of access rate limiting on forms and pages.
+5. Security Misconfiguration: Missing security response headers (X-Frame-Options, CSP, HSTS).
+6. Vulnerable and Outdated Components: Loading legacy jQuery v1.12.4 library via script tag.
+7. Identification & Authentication Failures: Plaintext authentication check triggers with no lockouts.
+8. Software & Data Integrity Failures: External CDN scripts embedded without SRI hashes.
+9. Security Logging & Monitoring Failures: Client actions and failed form attempts write no security audit logs.
+10. SSRF (Server-Side Request Forgery): Input fields structured to accept loopback addresses (127.0.0.1).
+
+PART 2: 10 ADDITIONAL VULNERABILITIES
+11. CORS Misconfiguration: Wildcard origins configured without restriction.
+12. Open Redirect: 'index.html' contains unvalidated redirect links.
+13. Clickjacking: Site allows embedding in external <iframe> tags.
+14. Directory Traversal: System paths referenced directly in parameters.
+15. Local File Inclusion (LFI): Vulnerable path parsing design in file parameters.
+16. Remote File Inclusion (RFI): Remote script execution possible via external URL loading.
+17. XXE (XML External Entity): Form handling accepts arbitrary XML input schemas.
+18. Unrestricted File Upload: File upload interfaces lack MIME-type and extension validation.
+19. HTTP Parameter Pollution (HPP): Duplicate HTTP parameters processed without strict parsing.
+20. Information Disclosure: Sensitive comments in HTML files reveal API keys and credentials.

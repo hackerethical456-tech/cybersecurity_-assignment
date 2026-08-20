@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Web App | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Cyber Security Web App</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Welcome to Cyber Security Assessment Lab</h2>
+        <p>This web application is built for testing web application vulnerabilities.</p>
+        
+        <!-- VULNERABILITY: Open Redirect -->
+        <p><a href="http://example.com?redirect=http://malicious-site.com">Click here for external news</a> (Open Redirect Demo)</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Cybersecurity Lab Project</p>
+    </footer>
+
+    <!-- VULNERABILITY: Information Disclosure (Sensitive Comment) -->
+    <!-- DEBUG INFO: Internal API Key = "AIzaSyD_TestKey123456789" -->
+    <!-- DATABASE CREDENTIALS: root : P@ssword123! -->
+</body>
+</html>
